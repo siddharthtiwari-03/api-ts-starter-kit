@@ -96,12 +96,23 @@ export const prepareSort = (sort: Record<string, unknown> | undefined | null) =>
     return Object.keys(orderBy).length ? { orderBy } : {}
 }
 
-export const applySearch = (search: string | any, columns: any[] = []) => {
+export const applySearch = (search: string | any, columns: any[] = [], relations: { table: string, alias: string, columns: string[], where: any }[] = []) => {
     if (!search) return {}
     const or = []
     for (let i = 0; i < columns.length; i++) {
         or.push({ [columns[i]]: { like: `#${search}` } })
     }
+
+    for (let i = 0; i < relations.length; i++) {
+        const { table, alias, columns: relColumns = [], where } = relations[i] || {}
+        const relOr = relColumns?.map(col => ({ [col]: { like: `#${search}` } })) || []
+        or.push({
+            exists: {
+                refer: { table, alias, select: [1], where: { ...where, or: relOr } }
+            }
+        })
+    }
+
     return { or }
 }
 
