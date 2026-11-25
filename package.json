@@ -46,19 +46,16 @@
     "mysql:connect": "docker exec -it mysql_container mysql -u root -p"
   },
   "dependencies": {
-    "@ai-sdk/amazon-bedrock": "^5.0.35",
-    "ai": "^7.0.41",
     "bcrypt": "^6.0.0",
     "compression": "^1.8.1",
     "cors": "^2.8.6",
-    "dotenv": "^17.3.1",
+    "dotenv": "^18.0.10",
     "express": "^5.2.1",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.20.0",
-    "redis": "^6.2.0",
-    "unsql": "^2.5.3",
-    "zod": "^4.4.3"
+    "redis": "^6.4.0",
+    "unsql": "^2.6.0"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",

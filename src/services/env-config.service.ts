@@ -1,16 +1,19 @@
 import dotenv from 'dotenv'
 
-dotenv.config()
+dotenv.config({ quiet: true, fast: true })
 
-if (process.env.NODE_ENV == 'dev') {
-    const parsed = dotenv.config({ path: ['.env.dev'], override: true })
-    if (process.env.SYSTEM_ENV_LOGS == 'true') console.log('env parsed', parsed)
+
+// Override with environment-specific file if APP_ENV is set
+const envFiles = {
+    dev: '.env.dev',
+    prod: '.env.prod',
+    stage: '.env.stage',
 }
-else if (process.env.NODE_ENV == 'stage') {
-    const parsed = dotenv.config({ path: ['.env.stage'], override: true })
-    if (process.env.SYSTEM_ENV_LOGS == 'true') console.log('env parsed', parsed)
-}
-else if (process.env.NODE_ENV == 'prod') {
-    const parsed = dotenv.config({ path: ['.env.prod'], override: true })
-    if (process.env.SYSTEM_ENV_LOGS == 'true') console.log('env parsed', parsed)
+
+const app_env = (process.env.APP_ENV as keyof typeof envFiles) || 'dev'
+
+const targetEnvFile = envFiles[app_env]
+
+if (targetEnvFile) {
+    dotenv.config({ path: [targetEnvFile], quiet: true, override: true })
 }

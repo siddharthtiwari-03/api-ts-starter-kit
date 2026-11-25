@@ -57,7 +57,7 @@ export const envs = {
     },
 
     redis: {
-        cacheName: {
+        default: {
             username: process.env.REDIS_CACHE_USERNAME || '',
             password: process.env.REDIS_CACHE_PASSWORD || '',
             host: process.env.REDIS_CACHE_HOST || '',
