@@ -9,7 +9,8 @@ services:
       dockerfile: Dockerfile
       target: dev
     environment:
-      NODE_ENV: dev
+      NODE_ENV: development
+      app_ENV: dev
       PORT: 5900
     ports:
       - "5900:5900"
@@ -36,7 +37,8 @@ services:
       dockerfile: Dockerfile
       target: production      # runs `dist/server.js` obfuscated
     environment:
-      NODE_ENV: prod
+      NODE_ENV: production
+      APP_ENV: prod
       PORT: 5900
     ports:
       - "5900:5900"
