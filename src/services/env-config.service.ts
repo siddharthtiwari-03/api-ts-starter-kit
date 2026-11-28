@@ -15,5 +15,5 @@ const app_env = (process.env.APP_ENV as keyof typeof envFiles) || 'dev'
 const targetEnvFile = envFiles[app_env]
 
 if (targetEnvFile) {
-    dotenv.config({ path: [targetEnvFile], quiet: true, override: true })
+    dotenv.config({ path: [targetEnvFile], quiet: true, override: true, fast: true })
 }
